@@ -1,6 +1,6 @@
-# Smaculation
+﻿# Smaculation
 
-Smaculation is a lightweight, Excel-style web app for fast inventory-style calculations. It lets you enter opening, purchase, and issue data in a familiar grid and shows running totals instantly�no manual spreadsheet formulas required.
+Smaculation is a lightweight, Excel-style web app for fast inventory-style calculations. It lets you enter opening, purchase, and issue data in a familiar grid and shows running totals instantly—no manual spreadsheet formulas required.
 
 > Note: The internal calculation logic is intentionally not documented here.
 
@@ -13,9 +13,9 @@ Smaculation is a lightweight, Excel-style web app for fast inventory-style calcu
 - Clean, responsive UI for desktop and mobile
 - Local-only data storage (no backend required)
 
-## Live Demo (optional)
+## Live Demo
 
-Add your deployed URL here once published.
+smaculation.netlify.app
 
 ## Tech Stack
 
@@ -66,7 +66,7 @@ npm run preview
 ## Deployment (Netlify)
 
 1. Push the repo to GitHub.
-2. In Netlify, choose **Add new site** ? **Import from Git**.
+2. In Netlify, choose **Add new site** → **Import from Git**.
 3. Select your repository.
 4. Build command: `npm run build`
 5. Publish directory: `dist`

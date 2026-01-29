@@ -31,27 +31,36 @@ const computeTotals = (rows) => {
     issueQty: 0,
     issueValue: 0,
   }
-  const totals = []
-  let lastNumerator = 0
-  let lastDenominator = 0
-
-  rows.forEach((row) => {
-    running.openingQty += toNumber(row.openingQty)
-    running.openingValue += toNumber(row.openingValue)
-    running.purchaseQty += toNumber(row.purchaseQty)
-    running.purchaseValue += toNumber(row.purchaseValue)
-    running.issueQty += toNumber(row.issueQty)
-    running.issueValue += toNumber(row.issueValue)
-
-    lastNumerator =
-      running.openingValue + running.purchaseValue - running.issueValue
-    lastDenominator =
-      running.openingQty + running.purchaseQty - running.issueQty
-
-    totals.push(
-      lastDenominator === 0 ? null : lastNumerator / lastDenominator
+  const totals = rows.map((row) => {
+    const hasData = Object.values(row).some(
+      (value) => String(value ?? '').trim() !== ''
     )
+    const openingQty = toNumber(row.openingQty)
+    const openingValue = toNumber(row.openingValue)
+    const purchaseQty = toNumber(row.purchaseQty)
+    const purchaseValue = toNumber(row.purchaseValue)
+    const issueQty = toNumber(row.issueQty)
+    const issueValue = toNumber(row.issueValue)
+
+    running.openingQty += openingQty
+    running.openingValue += openingValue
+    running.purchaseQty += purchaseQty
+    running.purchaseValue += purchaseValue
+    running.issueQty += issueQty
+    running.issueValue += issueValue
+
+    const numerator =
+      running.openingValue + running.purchaseValue - running.issueValue
+    const denominator =
+      running.openingQty + running.purchaseQty - running.issueQty
+    if (!hasData) return 0
+    return denominator === 0 ? 0 : numerator / denominator
   })
+
+  const lastNumerator =
+    running.openingValue + running.purchaseValue - running.issueValue
+  const lastDenominator =
+    running.openingQty + running.purchaseQty - running.issueQty
 
   return {
     running,
