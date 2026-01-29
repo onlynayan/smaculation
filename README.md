@@ -15,7 +15,7 @@ Smaculation is a lightweight, Excel-style web app for fast inventory-style calcu
 
 ## Live Demo
 
-smaculation.netlify.app
+https://smaculation.netlify.app
 
 ## Tech Stack
 
